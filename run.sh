@@ -16,5 +16,8 @@ cursor-size=32
 font-name='Ubuntu Sans 15'
 EOF
 
-# Ubuntu dock
-sudo apt remove gnome-shell-extension-ubuntu-dock
+# Remove
+sudo snap remove thunderbird
+sudo apt purge -y gnome-shell-extension-ubuntu-dock remmina libreoffice* deja-dup seahorse
+sudo apt autoremove -y
+sudo apt clean
