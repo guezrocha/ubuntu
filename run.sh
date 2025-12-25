@@ -1,10 +1,20 @@
-# Hide current path
+# Terminal
 echo "unset PROMPT_COMMAND" >> ~/.bashrc
 
-# Increase font size
+# Font size
 gsettings set org.gnome.desktop.interface font-name 'Ubuntu Sans 15'
 gsettings set org.gnome.desktop.interface document-font-name 'Sans 15'
 gsettings set org.gnome.desktop.interface monospace-font-name 'Ubuntu Sans Mono 15'
 
-# Disable Ubtuntu dock
-gnome-extensions disable ubuntu-dock@ubuntu.com
+# Cursor size
+gsettings set org.gnome.desktop.interface cursor-size 32
+
+# GDM
+sudo tee /etc/dconf/db/gdm.d/01-cursor << 'EOF'
+[org/gnome/desktop/interface]
+cursor-size=32
+font-name='Ubuntu Sans 15'
+EOF
+
+# Ubuntu dock
+sudo apt remove gnome-shell-extension-ubuntu-dock
